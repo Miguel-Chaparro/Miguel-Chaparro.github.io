@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Cotizaciones y Propuestas | Dommatos</title>
+    <meta name="description"
+        content="Portal de cotizaciones y propuestas técnicas y comerciales interactivas de Dommatos SAS: desarrollo de software, biometría, automatización, energía solar y telecomunicaciones.">
+    <meta name="keywords"
+        content="Cotizaciones, Propuestas Comerciales, Dommatos, Desarrollo de Software, Biometría Facial, In Check, Automatización, Colombia">
+    <meta name="author" content="Dommatos SAS">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Cotizaciones y Propuestas | Dommatos">
+    <meta property="og:description"
+        content="Consulta nuestras propuestas técnicas y comerciales interactivas elaboradas por Dommatos SAS.">
+    <meta property="og:image" content="https://dommatos.com/assets/images/favicon.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Dommatos Logo">
+    <meta property="og:image:secure_url" content="https://dommatos.com/assets/images/logo.png">
+    <meta property="og:site_name" content="Dommatos">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dommatos.com/cotizaciones.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://dommatos.com/assets/images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--====== Favicon Icon ======-->
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = window.tailwindConfig || tailwind.config;
+    </script>
+    <style>
+        .proposal-card {
+            container-type: inline-size;
+            border: 2px solid #4a4a4d;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .proposal-card:hover,
+        .proposal-card.is-selected {
+            border-color: #fdb916;
+            box-shadow: 0 12px 32px rgba(253, 185, 22, 0.14);
+        }
+
+        .proposal-metrics {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @container (min-width: 460px) {
+            .proposal-metrics {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .viewer-shell:fullscreen {
+            background: #001648;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewer-shell:fullscreen #proposal-iframe {
+            flex: 1 1 auto;
+            height: 100%;
+            max-height: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-x-hidden transition-colors duration-300">
+    <header class="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-md border-b border-surface-border">
+        <div class="px-5 md:px-10 lg:px-40 py-2 flex items-center justify-between mx-auto max-w-[1200px]">
+            <div class="flex items-center gap-3 pr-4 shrink-0">
+                <a href="index.html"
+                    class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded">
+                    <img src="assets/images/logo.png" alt="Dommatos Logo" class="h-14 w-auto object-contain">
+                </a>
+            </div>
+            <div class="hidden md:flex flex-1 justify-end gap-6 items-center">
+                <nav aria-label="Navegación principal" class="flex items-center gap-4 lg:gap-6">
+                    <a class="whitespace-nowrap text-white hover:text-primary hover:scale-105 transition-all text-sm font-medium leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                        href="internet.html" data-i18n="header.nav.internet">Internet</a>
+                    <a class="whitespace-nowrap text-white hover:text-primary hover:scale-105 transition-all text-sm font-medium leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                        href="solar.html" data-i18n="header.nav.solar">Energía Solar</a>
+                    <a class="whitespace-nowrap text-white hover:text-primary hover:scale-105 transition-all text-sm font-medium leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                        href="servicios.html" data-i18n="header.nav.services">Servicios</a>
+                    <a class="whitespace-nowrap text-white hover:text-primary hover:scale-105 transition-all text-sm font-medium leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                        href="productos.html" data-i18n="header.nav.store">Tienda</a>
+                    <a class="whitespace-nowrap text-primary font-bold border-b-2 border-primary pb-0.5 hover:scale-105 transition-all text-sm leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded-sm"
+                        href="cotizaciones.html" aria-current="page" data-i18n="header.nav.quotes">Cotizaciones</a>
+                    <a class="whitespace-nowrap text-white hover:text-primary hover:scale-105 transition-all text-sm font-medium leading-normal inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                        href="nosotros.html" data-i18n="header.nav.about">Nosotros</a>
+                </nav>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="carrito.html" aria-label="Ver carrito"
+                        class="relative h-10 w-10 rounded-full hover:bg-surface-dark transition-colors flex items-center justify-center text-white mr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span id="cart-count"
+                            class="cart-badge absolute top-1 right-1 h-4 w-4 rounded-full bg-primary text-[10px] font-bold text-slate-900 flex items-center justify-center hidden">0</span>
+                    </a>
+                    <button onclick="toggleLanguage()" type="button" aria-label="Cambiar idioma"
+                        class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-dark transition-colors text-white font-bold text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+                        id="lang-toggle">
+                        <span id="lang-toggle-text">ES</span>
+                    </button>
+                    <a href="https://customer.dommatos.com"
+                        class="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-slate-900 text-sm font-bold leading-normal tracking-[0.015em] transition-transform active:scale-95 shadow-lg shadow-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+                        <span class="truncate" data-i18n="header.buttons.clients">Clientes</span>
+                    </a>
+                    <a href="https://dashboard.dommatos.com"
+                        class="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 border border-surface-border text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-surface-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                        <span class="truncate" data-i18n="header.buttons.admin">Admin</span>
+                    </a>
+                </div>
+            </div>
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+                aria-label="Abrir menú de navegación"
+                class="md:hidden text-white z-50 relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded">
+                <span class="material-symbols-outlined text-3xl" aria-hidden="true">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="hidden fixed inset-0 z-40 bg-background-dark/95 backdrop-blur-xl pt-24 px-6 md:hidden animate-fade-in overflow-y-auto pb-10">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-5 text-xl">
+            <a class="text-white hover:text-primary transition-colors font-medium border-b border-white/10 pb-4"
+                href="internet.html" data-i18n="header.nav.internet">Internet</a>
+            <a class="text-white hover:text-primary transition-colors font-medium border-b border-white/10 pb-4"
+                href="solar.html" data-i18n="header.nav.solar">Energía Solar</a>
+            <a class="text-white hover:text-primary transition-colors font-medium border-b border-white/10 pb-4"
+                href="servicios.html" data-i18n="header.nav.services">Servicios</a>
+            <a class="text-white hover:text-primary transition-colors font-medium border-b border-white/10 pb-4"
+                href="productos.html" data-i18n="header.nav.store">Tienda</a>
+            <a class="text-primary font-bold border-l-4 border-primary pl-3 border-b border-white/10 pb-4"
+                href="cotizaciones.html" aria-current="page" data-i18n="header.nav.quotes">Cotizaciones</a>
+            <a class="text-white hover:text-primary transition-colors font-medium border-b border-white/10 pb-4"
+                href="nosotros.html" data-i18n="header.nav.about">Nosotros</a>
+
+            <div class="flex flex-col gap-4 mt-2">
+                <a href="carrito.html"
+                    class="flex items-center justify-center w-full h-12 rounded-lg border border-surface-border text-white font-bold hover:bg-surface-dark transition-colors relative">
+                    <span class="material-symbols-outlined mr-2">shopping_cart</span>
+                    <span>Carrito</span>
+                    <span
+                        class="cart-badge ml-2 bg-primary text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                </a>
+                <a href="https://customer.dommatos.com"
+                    class="flex items-center justify-center w-full h-12 rounded-lg bg-primary text-slate-900 font-bold shadow-lg shadow-primary/20">
+                    <span data-i18n="header.buttons.clients">Clientes</span>
+                </a>
+                <a href="https://dashboard.dommatos.com"
+                    class="flex items-center justify-center w-full h-12 rounded-lg border border-surface-border text-white font-bold hover:bg-surface-dark transition-colors">
+                    <span data-i18n="header.buttons.admin">Admin</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <div id="page-content" class="animate-page-enter">
+        <main class="flex-grow">
+            <!-- Hero -->
+            <section class="relative py-16 md:py-20 bg-gradient-to-b from-surface-dark/60 to-background-dark border-b border-surface-border overflow-hidden">
+                <div class="px-5 md:px-10 lg:px-40 flex justify-center">
+                    <div class="max-w-[1200px] w-full flex flex-col gap-5 text-center items-center">
+                        <span
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold uppercase tracking-wider border border-primary/30">
+                            <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+                            Portal de Propuestas
+                        </span>
+                        <h1 class="text-white text-3xl md:text-5xl font-black leading-tight tracking-[-0.03em] max-w-[820px]">
+                            Cotizaciones y <span class="text-primary">Propuestas Comerciales</span>
+                        </h1>
+                        <p class="text-text-secondary text-base md:text-lg max-w-[740px] leading-relaxed">
+                            Accede directamente a las presentaciones técnicas, arquitectura, cronogramas y cotizaciones
+                            interactivas elaboradas por Dommatos SAS para nuestros clientes y aliados estratégicos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catálogo de Propuestas -->
+            <section class="py-12 md:py-16 bg-background-dark">
+                <div class="px-5 md:px-10 lg:px-40 flex justify-center">
+                    <div class="max-w-[1200px] w-full flex flex-col gap-8">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-surface-border pb-4">
+                            <div>
+                                <p class="text-primary text-xs font-bold uppercase tracking-widest mb-1">Propuestas Alojadas</p>
+                                <h2 class="text-white text-2xl md:text-3xl font-bold">Propuestas Disponibles</h2>
+                            </div>
+                            <p class="text-text-secondary text-sm">
+                                Selecciona una propuesta para explorarla en el visor o abrirla en pantalla completa.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-6">
+                            <article
+                                class="proposal-card is-selected bg-surface-dark rounded-2xl p-6 md:p-8 flex flex-col gap-6"
+                                data-proposal-url="cotizaciones/propuesta-biometria-incheck.html">
+                                <header class="flex flex-col gap-3">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                                            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                                            Propuesta Activa
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 text-xs font-bold">
+                                            <span class="material-symbols-outlined text-sm" aria-hidden="true">slideshow</span>
+                                            12 Diapositivas Interactivas
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background-dark text-text-secondary border border-surface-border text-xs font-medium">
+                                            Flutter · Biometría 1:1 · SG-SST
+                                        </span>
+                                    </div>
+                                    <h3 class="text-white text-xl md:text-2xl font-bold leading-snug">
+                                        App Móvil de Autenticación Biométrica Facial para Firma Electrónica
+                                    </h3>
+                                </header>
+
+                                <div class="flex flex-col gap-5">
+                                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-text-secondary">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">business</span>
+                                            <span>Cliente: <strong class="text-white">In Check S.A.S.</strong> (inchecksas.com)</span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">verified_user</span>
+                                            <span>Cumplimiento Ley 1581 y Decreto 2364 de 2012</span>
+                                        </span>
+                                    </div>
+
+                                    <p class="text-text-secondary text-sm md:text-base leading-relaxed">
+                                        Integración desacoplada de mínimo impacto sobre la plataforma web de In Check S.A.S.
+                                        para firma electrónica: aplicación móvil híbrida en Flutter (iOS y Android),
+                                        enrolamiento único por dispositivo con cédula colombiana, detección de vida
+                                        (Liveness), motor de riesgo evolutivo y confirmación Server-to-Server.
+                                    </p>
+
+                                    <div class="proposal-metrics">
+                                        <div class="bg-background-dark border border-surface-border rounded-xl p-4">
+                                            <span class="block text-xs uppercase tracking-wider text-text-secondary">Inversión Fase 0 (PoC)</span>
+                                            <strong class="block text-white text-lg font-bold mt-1">$5.940.000 COP</strong>
+                                            <span class="block text-xs text-primary mt-0.5">44 horas</span>
+                                        </div>
+                                        <div class="bg-background-dark border border-surface-border rounded-xl p-4">
+                                            <span class="block text-xs uppercase tracking-wider text-text-secondary">Inversión Fase 1 (MVP)</span>
+                                            <strong class="block text-white text-lg font-bold mt-1">$37.800.000 COP</strong>
+                                            <span class="block text-xs text-primary mt-0.5">280 horas</span>
+                                        </div>
+                                        <div class="bg-background-dark border border-surface-border rounded-xl p-4">
+                                            <span class="block text-xs uppercase tracking-wider text-text-secondary">Tiempo Estimado MVP</span>
+                                            <strong class="block text-white text-lg font-bold mt-1">12 Semanas</strong>
+                                            <span class="block text-xs text-emerald-400 mt-0.5">100% Propiedad del Cliente</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-border">
+                                    <button type="button"
+                                        data-open-viewer="cotizaciones/propuesta-biometria-incheck.html"
+                                        data-viewer-title="Propuesta In Check S.A.S. — App de Autenticación Biométrica Facial"
+                                        class="glow-hover inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5 bg-primary text-slate-900 text-sm font-bold transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+                                        <span class="material-symbols-outlined text-xl" aria-hidden="true">play_circle</span>
+                                        <span>Ver presentación aquí</span>
+                                    </button>
+                                    <a href="cotizaciones/propuesta-biometria-incheck.html" target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Abrir presentación completa de App Biométrica Facial para In Check S.A.S. en nueva pestaña"
+                                        class="inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5 border border-surface-border bg-background-dark text-white text-sm font-bold hover:border-primary hover:text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                                        <span class="material-symbols-outlined text-xl" aria-hidden="true">open_in_new</span>
+                                        <span>Abrir completa</span>
+                                    </a>
+                                    <button type="button"
+                                        data-copy-url="cotizaciones/propuesta-biometria-incheck.html"
+                                        class="inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5 border border-surface-border bg-background-dark/60 text-text-secondary text-sm font-bold hover:border-primary hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                                        <span class="material-symbols-outlined text-xl" aria-hidden="true">link</span>
+                                        <span class="copy-label">Copiar enlace</span>
+                                    </button>
+                                </footer>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visor Interactivo Embebido -->
+            <section id="visor-propuesta" class="py-8 md:py-12 bg-background-dark border-t border-surface-border">
+                <div class="px-5 md:px-10 lg:px-40 flex justify-center">
+                    <div class="max-w-[1200px] w-full flex flex-col gap-4">
+                        <div id="viewer-shell"
+                            class="viewer-shell rounded-2xl overflow-hidden border border-surface-border bg-surface-dark shadow-2xl">
+                            <div
+                                class="px-4 md:px-6 py-3 bg-surface-dark border-b border-surface-border flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">present_to_all</span>
+                                    <h2 id="viewer-title" class="text-white font-bold text-sm md:text-base truncate">
+                                        Propuesta In Check S.A.S. — App de Autenticación Biométrica Facial
+                                    </h2>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" id="btn-fullscreen"
+                                        class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 border border-surface-border bg-background-dark text-white text-xs font-bold hover:border-primary hover:text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                                        <span class="material-symbols-outlined text-base" aria-hidden="true">fullscreen</span>
+                                        <span>Pantalla completa</span>
+                                    </button>
+                                    <a id="btn-open-tab" href="cotizaciones/propuesta-biometria-incheck.html"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 bg-primary text-slate-900 text-xs font-bold hover:bg-yellow-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+                                        <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+                                        <span>Nueva pestaña</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <iframe id="proposal-iframe" src="cotizaciones/propuesta-biometria-incheck.html"
+                                title="Presentación interactiva: Propuesta In Check S.A.S. — App de Autenticación Biométrica Facial"
+                                class="w-full h-[78vh] min-h-[540px] max-h-[860px] border-0 bg-[#001648]"
+                                allowfullscreen></iframe>
+                        </div>
+
+                        <p class="text-text-secondary text-xs md:text-sm flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-base shrink-0" aria-hidden="true">info</span>
+                            <span>
+                                Navega entre las 12 diapositivas usando las flechas del teclado (<strong>←</strong> /
+                                <strong>→</strong>) o la barra inferior de la presentación. En dispositivos móviles,
+                                recomendamos abrir en <strong>Pantalla completa</strong> o <strong>Nueva pestaña</strong>.
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Contacto -->
+            <section class="py-16 bg-surface-dark/40 border-t border-surface-border">
+                <div class="px-5 md:px-10 lg:px-40 flex justify-center">
+                    <div
+                        class="max-w-[1200px] w-full bg-surface-dark border border-surface-border rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div class="flex flex-col gap-2 max-w-[680px]">
+                            <h2 class="text-white text-2xl font-bold">¿Necesitas una cotización a medida?</h2>
+                            <p class="text-text-secondary text-sm md:text-base">
+                                Diseñamos soluciones tecnológicas en desarrollo de software, biometría, automatización con
+                                IA, redes de telecomunicaciones y energía solar para tu empresa.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 shrink-0">
+                            <a href="https://wa.me/573241625788?text=Hola%20Dommatos%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20personalizada."
+                                target="_blank" rel="noopener noreferrer"
+                                class="glow-hover inline-flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-slate-900 text-sm font-bold transition-transform active:scale-95">
+                                <span class="material-symbols-outlined text-xl" aria-hidden="true">chat</span>
+                                <span>Solicitar por WhatsApp</span>
+                            </a>
+                            <a href="nosotros.html"
+                                class="inline-flex items-center justify-center gap-2 rounded-lg h-12 px-6 border border-surface-border text-white text-sm font-bold hover:bg-background-dark transition-colors">
+                                <span>Conocer Dommatos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-surface-dark border-t border-surface-border pt-16 pb-8">
+            <div class="px-5 md:px-10 lg:px-40 flex justify-center">
+                <div class="max-w-[1200px] w-full flex flex-col gap-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-2 text-white">
+                                <img src="assets/images/logo.png" alt="Dommatos Logo" class="h-16">
+                            </div>
+                            <p class="text-text-secondary text-sm leading-relaxed">
+                                Llevando el futuro a tu hogar con soluciones de internet de alta velocidad y energía
+                                renovable.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-white font-bold">Servicios</h3>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="internet.html">Internet
+                                Fibra</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="solar.html">Energía
+                                Solar</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="servicios.html">Domótica</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="servicios.html">Integración
+                                IA</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-white font-bold">Empresa</h3>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="nosotros.html">Sobre
+                                Nosotros</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="cotizaciones.html">Cotizaciones</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="productos.html">Tienda</a>
+                            <a class="text-text-secondary hover:text-primary text-sm" href="nosotros.html">Contacto</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-white font-bold">Novedades</h3>
+                            <p class="text-text-secondary text-sm">Suscríbete para recibir noticias sobre tecnología
+                                sostenible.</p>
+                            <div class="flex gap-2">
+                                <input
+                                    class="bg-background-dark border border-surface-border rounded-lg px-3 py-2 text-white text-sm w-full focus:outline-none focus:border-primary"
+                                    placeholder="Tu email" type="email" />
+                                <button type="button" aria-label="Suscribirse"
+                                    class="bg-primary text-background-dark rounded-lg px-3 py-2 font-bold hover:bg-opacity-90">
+                                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="border-t border-surface-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <p class="text-text-secondary text-sm">© 2026 Dommatos SAS. Todos los derechos reservados.</p>
+                        <div class="flex gap-6">
+                            <a class="text-text-secondary hover:text-white transition-colors" href="terms.html">
+                                <span class="text-sm">Términos y Privacidad</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <div class="fab-container">
+        <button onclick="toggleSidebarCart()" type="button" class="fab-button" title="Ver Carrito" aria-label="Ver Carrito">
+            <span class="material-symbols-outlined text-3xl">shopping_cart</span>
+            <span id="fab-badge" class="fab-badge hidden">0</span>
+        </button>
+    </div>
+
+    <!-- Sidebar Mini-Cart -->
+    <div id="sidebar-cart"
+        class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-surface-dark border-l border-surface-border translate-x-full z-[101] flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-surface-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">shopping_basket</span>
+                <h3 class="text-white font-bold text-xl">Tu Carrito</h3>
+            </div>
+            <button onclick="toggleSidebarCart()" type="button" aria-label="Cerrar carrito"
+                class="text-text-secondary hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-3xl">chevron_right</span>
+            </button>
+        </div>
+
+        <div id="sidebar-cart-items" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4"></div>
+
+        <div id="sidebar-footer" class="p-6 border-t border-surface-border bg-background-dark/50 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-text-secondary uppercase text-xs font-bold tracking-wider">Subtotal</span>
+                <span id="sidebar-total" class="text-white font-bold text-xl">$0</span>
+            </div>
+            <div class="flex flex-col gap-3 mt-2">
+                <a href="carrito.html"
+                    class="bg-primary hover:bg-yellow-400 text-slate-900 font-bold py-3 px-6 rounded-lg text-center transition-all active:scale-95 shadow-lg shadow-primary/20">
+                    Finalizar Compra
+                </a>
+                <button onclick="toggleSidebarCart()" type="button"
+                    class="bg-surface-border/50 hover:bg-surface-border text-white py-3 px-6 rounded-lg font-bold transition-all">
+                    Seguir Comprando
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar-backdrop" onclick="toggleSidebarCart()"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none z-[100]"></div>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/ecommerce.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        (function () {
+            const iframe = document.getElementById('proposal-iframe');
+            const viewerSection = document.getElementById('visor-propuesta');
+            const viewerShell = document.getElementById('viewer-shell');
+            const viewerTitle = document.getElementById('viewer-title');
+            const btnOpenTab = document.getElementById('btn-open-tab');
+            const btnFullscreen = document.getElementById('btn-fullscreen');
+
+            document.querySelectorAll('[data-open-viewer]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const url = btn.getAttribute('data-open-viewer');
+                    const title = btn.getAttribute('data-viewer-title') || 'Propuesta Comercial';
+                    if (iframe && url) {
+                        if (iframe.getAttribute('src') !== url) {
+                            iframe.setAttribute('src', url);
+                        }
+                        if (viewerTitle) viewerTitle.textContent = title;
+                        if (btnOpenTab) btnOpenTab.setAttribute('href', url);
+                        document.querySelectorAll('.proposal-card').forEach((card) => {
+                            card.classList.toggle('is-selected', card.getAttribute('data-proposal-url') === url);
+                        });
+                    }
+                    viewerSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const relPath = btn.getAttribute('data-copy-url');
+                    if (!relPath) return;
+                    const absoluteUrl = new URL(relPath, window.location.href).href;
+                    const labelEl = btn.querySelector('.copy-label');
+                    const originalText = labelEl ? labelEl.textContent : '';
+
+                    try {
+                        if (navigator.clipboard && window.isSecureContext) {
+                            await navigator.clipboard.writeText(absoluteUrl);
+                        } else {
+                            const temp = document.createElement('textarea');
+                            temp.value = absoluteUrl;
+                            temp.setAttribute('readonly', '');
+                            temp.style.position = 'fixed';
+                            temp.style.opacity = '0';
+                            document.body.appendChild(temp);
+                            temp.select();
+                            document.execCommand('copy');
+                            temp.remove();
+                        }
+                        if (labelEl) {
+                            labelEl.textContent = 'Enlace copiado';
+                            setTimeout(() => {
+                                labelEl.textContent = originalText;
+                            }, 2200);
+                        }
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('Enlace de la propuesta copiado');
+                        }
+                    } catch (err) {
+                        console.error('No se pudo copiar el enlace:', err);
+                    }
+                });
+            });
+
+            if (btnFullscreen && viewerShell) {
+                btnFullscreen.addEventListener('click', async () => {
+                    try {
+                        if (document.fullscreenElement) {
+                            await document.exitFullscreen();
+                        } else if (viewerShell.requestFullscreen) {
+                            await viewerShell.requestFullscreen();
+                        } else if (btnOpenTab) {
+                            window.open(btnOpenTab.getAttribute('href'), '_blank', 'noopener,noreferrer');
+                        }
+                    } catch {
+                        if (btnOpenTab) {
+                            window.open(btnOpenTab.getAttribute('href'), '_blank', 'noopener,noreferrer');
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

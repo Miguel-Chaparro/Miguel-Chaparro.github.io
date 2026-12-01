@@ -7,9 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(isOpen));
 
             // Lock body scroll when menu is open
-            if (!mobileMenu.classList.contains('hidden')) {
+            if (isOpen) {
                 document.body.style.overflow = 'hidden';
                 if (menuIcon) menuIcon.textContent = 'close';
             } else {
@@ -23,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
                 if (menuIcon) menuIcon.textContent = 'menu';
             });

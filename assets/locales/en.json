@@ -4,6 +4,8 @@
             "internet": "Internet",
             "solar": "Solar Energy",
             "services": "Services",
+            "store": "Store",
+            "quotes": "Quotes",
             "about": "About Us"
         },
         "buttons": {
